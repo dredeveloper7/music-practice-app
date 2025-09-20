@@ -332,6 +332,12 @@ export class UIManager {
     tabSession.classList.toggle('active', !isConfig);
     configPanel.classList.toggle('active', isConfig);
     sessionPanel.classList.toggle('active', !isConfig);
+
+    // Show score only on session
+    const statusBar = document.getElementById('statusBar');
+    if (statusBar) {
+      statusBar.style.display = isConfig ? 'none' : '';
+    }
   }
 
   bindStringEvents(callback) {

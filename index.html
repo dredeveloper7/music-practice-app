@@ -21,17 +21,17 @@
         <p class="subtitle">Master your bass fretboard with precision</p>
       </div>
 
-      <div class="status-bar">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabConfig">Configuration</button>
+        <button class="tab-btn" id="tabSession">Session</button>
+      </div>
+
+      <div class="status-bar" id="statusBar" style="display:none;">
         <div class="score-display" id="scoreDisplay">Score: 0</div>
         <div class="connection-status">
           <span class="status-dot" id="statusDot"></span>
           <span id="statusText">Disconnected</span>
         </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tabConfig">Configuration</button>
-        <button class="tab-btn" id="tabSession">Session</button>
       </div>
 
       <div class="tab-panels">

@@ -247,26 +247,31 @@
 
   /* Tabs */
   .tabs {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin: 12px 0 20px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    margin: 12px 0 16px !important;
+    width: 100% !important;
   }
   .tab-btn {
-    padding: 10px 16px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.06);
-    color: var(--text-primary);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s ease;
+    padding: 14px 0 !important;
+    border-radius: 0 !important; /* square corners */
+    border: 1px solid var(--border) !important;
+    background: rgba(255,255,255,0.08) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+    width: 100% !important;
+    text-align: center !important;
+    box-shadow: none !important;
   }
+  .tabs .tab-btn + .tab-btn { border-left: none !important; }
   .tab-btn.active {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
   .tab-panels {
     width: 100%;
