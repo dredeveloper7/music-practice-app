@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bass Trainer Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="light-style">
+  <div class="app-container">
+    <div class="card">
+      <div class="header">
+        <h1 class="app-title">🎸 Bass Trainer Pro</h1>
+        <p class="subtitle">Master your bass fretboard with precision</p>
+      </div>
+
+      <div class="status-bar">
+        <div class="score-display" id="scoreDisplay">Score: 0</div>
+        <div class="connection-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Disconnected</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabConfig">Configuration</button>
+        <button class="tab-btn" id="tabSession">Session</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="configPanel">
+          <div class="controls-section">
+            <div class="control-group">
+              <label class="control-label" for="bassType">🎸 Bass Type</label>
+              <select id="bassType" class="difficulty-select">
+                <option value="4" selected>4-String Bass (E-A-D-G)</option>
+                <option value="5">5-String Bass (B-E-A-D-G)</option>
+                <option value="6">6-String Bass (B-E-A-D-G-C)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="difficulty">⚡ Difficulty</label>
+              <select id="difficulty" class="difficulty-select">
+                <option value="10">🟢 Easy (10 seconds)</option>
+                <option value="6" selected>🟡 Medium (6 seconds)</option>
+                <option value="4">🔴 Hard (4 seconds)</option>
+                <option value="2">🔥 Expert (2 seconds)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="mode">🧠 Mode</label>
+              <select id="mode" class="difficulty-select">
+                <option value="notes" selected>Note by Note</option>
+                <option value="numbers">Numbers by Key</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="keyControls">
+              <label class="control-label" for="practiceKey">🎼 Key</label>
+              <select id="practiceKey" class="difficulty-select">
+                <option value="C" selected>C</option>
+                <option value="G">G</option>
+                <option value="D">D</option>
+                <option value="A">A</option>
+                <option value="E">E</option>
+                <option value="B">B</option>
+                <option value="F#">F#</option>
+                <option value="Db">Db</option>
+                <option value="Ab">Ab</option>
+                <option value="Eb">Eb</option>
+                <option value="Bb">Bb</option>
+                <option value="F">F</option>
+              </select>
+            </div>
+
+            <div class="control-group" id="numbersControls">
+              <label class="control-label" for="degrees">🎯 Scale Degrees</label>
+              <div class="toggle-group" id="degrees">
+                <div class="toggle-btn active" data-degree="1">1</div>
+                <div class="toggle-btn active" data-degree="b2">♭2</div>
+                <div class="toggle-btn active" data-degree="2">2</div>
+                <div class="toggle-btn active" data-degree="b3">♭3</div>
+                <div class="toggle-btn active" data-degree="3">3</div>
+                <div class="toggle-btn active" data-degree="4">4</div>
+                <div class="toggle-btn active" data-degree="#4">♯4</div>
+                <div class="toggle-btn active" data-degree="b5">♭5</div>
+                <div class="toggle-btn active" data-degree="5">5</div>
+                <div class="toggle-btn active" data-degree="b6">♭6</div>
+                <div class="toggle-btn active" data-degree="6">6</div>
+                <div class="toggle-btn active" data-degree="b7">♭7</div>
+                <div class="toggle-btn active" data-degree="7">7</div>
+              </div>
+            </div>
+
+            <div class="control-group" id="stringTargetControls">
+              <label class="control-label" for="targetString">🧵 Target String (Numbers Mode)</label>
+              <select id="targetString" class="difficulty-select">
+                <option value="auto" selected>Auto (any)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="voicePrompts">🔊 Voice Prompts</label>
+              <div>
+                <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="voicePrompts" />
+                  <span>Read out each instruction</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">🎸 Active Strings</label>
+              <div class="toggle-group" id="stringChoices">
+                <!-- String buttons will be populated dynamically based on bass type -->
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">🎵 Notes to Practice</label>
+              <div class="note-grid" id="noteGrid">
+                <div class="note-chip active" data-note="C">C</div>
+                <div class="note-chip active" data-note="C#">C#</div>
+                <div class="note-chip active" data-note="D">D</div>
+                <div class="note-chip active" data-note="Eb">Eb</div>
+                <div class="note-chip active" data-note="E">E</div>
+                <div class="note-chip active" data-note="F">F</div>
+                <div class="note-chip active" data-note="F#">F#</div>
+                <div class="note-chip active" data-note="G">G</div>
+                <div class="note-chip active" data-note="Ab">Ab</div>
+                <div class="note-chip active" data-note="A">A</div>
+                <div class="note-chip active" data-note="Bb">Bb</div>
+                <div class="note-chip active" data-note="B">B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tab-panel" id="sessionPanel">
+          <div class="challenge-section">
+            <div class="challenge-text" id="challengeText">Ready to start training!</div>
+            
+            <div class="timer-container">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring-circle" cx="60" cy="60" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+              </svg>
+              <div class="timer" id="timer">
+                <span class="timer-text" id="timerText">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detection-panel">
+            <div class="detection-row">
+              <span class="detection-label">🎵 Detected Note</span>
+              <span class="detection-value" id="detectedNote">--</span>
+            </div>
+            <div class="detection-row">
+              <span class="detection-label">📊 Frequency</span>
+              <span class="detection-value" id="frequency">-- Hz</span>
+            </div>
+            <div class="detection-row">
+              <span class="detection-label">🎯 Accuracy</span>
+              <span class="detection-value" id="accuracy">--%</span>
+            </div>
+          </div>
+
+          <div class="feedback" id="feedback"></div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="startBtn">
+              <span>▶</span> Begin
+            </button>
+            <button class="btn btn-secondary" id="pauseBtn" disabled>
+              <span>⏸</span> Pause
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <audio id="correctSound" src="chime.mp3" preload="auto"></audio>
+
+      
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
