@@ -232,7 +232,7 @@ export class BassTrainer {
     const formattedNote = this.ui.formatNoteHTML ? this.ui.formatNoteHTML(challenge.name) : `${challenge.name}`;
     const isNumbersMode = challenge.mode === 'numbers';
     const mainInstruction = isNumbersMode
-      ? `Key of ${challenge.key} - degree ${challenge.degree} on ${challenge.string} string`
+      ? `Key of ${challenge.key} - ${challenge.degree} on ${challenge.string} string`
       : `Play ${formattedNote} on ${challenge.string} string`;
     const subtext = isNumbersMode
       ? `(target note ${challenge.name}${challenge.octave}) • fret ${challenge.fret}`
@@ -240,7 +240,7 @@ export class BassTrainer {
     const spokenNote = this.getSpokenNoteName(challenge.name);
     const degreeVoice = (d => d.replace('b','flat ').replace('#','sharp '))(challenge.degree || '');
     const audioInstruction = isNumbersMode
-      ? `Key of ${challenge.key} - degree ${degreeVoice} on the ${challenge.string} string`
+      ? `Key of ${challenge.key} - ${degreeVoice} on the ${challenge.string} string`
       : `Play ${spokenNote} on the ${challenge.string} string`;
     if (this.ui.setChallengeWithSubtext) {
       this.ui.setChallengeWithSubtext(`🎯 ${mainInstruction}`, subtext);
